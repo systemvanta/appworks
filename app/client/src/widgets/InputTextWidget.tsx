@@ -33,7 +33,7 @@ class InputTextWidget extends BaseWidget<IInputTextWidgetProps, IWidgetState> {
   }
 
   getWidgetType(): WidgetType {
-    return "TEXT_WIDGET";
+    return "INPUT_TEXT_WIDGET";
   }
 }
 
