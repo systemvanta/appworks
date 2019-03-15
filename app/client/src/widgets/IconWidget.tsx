@@ -38,7 +38,7 @@ export interface IIconWidgetProps extends IWidgetProps {
   icon?: IconName;
   iconSize?: number;
   ellipsize?: boolean;
-  intent?: Intent;
+  intent?: string;
 }
 
 export default IconWidget;
