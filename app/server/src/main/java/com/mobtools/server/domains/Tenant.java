@@ -6,6 +6,8 @@ import lombok.Setter;
 import lombok.ToString;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.List;
+
 
 @Getter
 @Setter
@@ -19,5 +21,7 @@ public class Tenant extends BaseDomain {
     private String name;
 
     private String website;
+
+    private List<TenantSetting> tenantSettings;
 
 }
