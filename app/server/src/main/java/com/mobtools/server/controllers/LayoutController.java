@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(Url.LAYOUT_URL)
-public class LayoutController extends BaseController<LayoutService, Layout, String>  {
+public class LayoutController extends BaseController<LayoutService, Layout, String> {
 
     @Autowired
     public LayoutController(LayoutService service) {
