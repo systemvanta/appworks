@@ -18,10 +18,10 @@ context("Cypress test", function() {
       .type("{ctrl}{shift}{downarrow}")
       .should("be.empty")
       .clear({ force: true })
-      .type("Test Input Label");
+      .type("Test Checkbox");
     cy.get(".CodeMirror textarea")
       .first()
-      .should("have.value", "Test Input Label");
+      .should("have.value", "Test Checkbox");
     cy.get(commonlocators.editPropCrossButton).click();
   });
 });
