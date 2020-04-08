@@ -23,14 +23,16 @@ context("Cypress test", function() {
       .first()
       .should("have.value", "Test Radio");
     cy.get(formWidgetsPage.radioOnSelectionChangeDropdown)
-      .find("> div")
-      .eq(1)
-      .find("> span > span > button")
+      .get(commonlocators.dropdownSelectButton)
       .click({ force: true })
       .get("ul.bp3-menu")
       .children()
-      .eq(3)
+      .contains("Navigate to URL")
       .click();
+    cy.get(formWidgetsPage.radioOnSelectionChangeDropdown)
+      .get(commonlocators.dropdownSelectButton)
+      .find("> .bp3-button-text")
+      .should("have.text", "Navigate to URL");
     cy.get(commonlocators.editPropCrossButton).click();
   });
 });

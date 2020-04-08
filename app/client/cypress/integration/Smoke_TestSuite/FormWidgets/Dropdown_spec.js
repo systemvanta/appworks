@@ -11,7 +11,7 @@ context("Cypress test", function() {
       .children(commonlocators.editicon)
       .first()
       .click({ force: true });
-    //Checking the edit props for Checkbox and also the properties of Checkbox widget
+    //Checking the edit props for Dropdown and also the properties of Dropdown widget
     cy.get(".CodeMirror textarea")
       .first()
       .focus()
@@ -22,20 +22,16 @@ context("Cypress test", function() {
     cy.get(".CodeMirror textarea")
       .first()
       .should("have.value", "Test Dropdown");
+
     cy.get(formWidgetsPage.dropdownSelectionType)
-      .find("> div")
-      .eq(1)
-      .find("> span > span > div > button")
+      .find(".bp3-button")
       .click({ force: true })
       .get("ul.bp3-menu")
       .children()
-      .eq(1)
+      .contains("Multi Select")
       .click();
     cy.get(formWidgetsPage.dropdownSelectionType)
-      .find("> div")
-      .eq(1)
-      .find("> span > span > div > button > span")
-      .eq(0)
+      .find(".bp3-button > .bp3-button-text")
       .should("have.text", "Multi Select");
     cy.get(commonlocators.editPropCrossButton).click();
   });
