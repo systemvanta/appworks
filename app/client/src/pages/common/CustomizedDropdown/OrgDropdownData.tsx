@@ -6,8 +6,7 @@ import { getOnSelectAction, DropdownOnSelectActions } from "./dropdownHelpers";
 import DropdownComponent, { CustomizedDropdownProps } from "./index";
 import { Org } from "constants/orgConstants";
 import { User } from "constants/userConstants";
-import FormDialogComponent from "components/editorComponents/form/FormDialogComponent";
-import CreateOrganizationForm from "pages/organization/CreateOrganizationForm";
+import _ from "lodash";
 
 const switchdropdown = (
   orgs: Org[],
@@ -16,18 +15,6 @@ const switchdropdown = (
   sections: [
     {
       isSticky: true,
-      options: [
-        {
-          content: (
-            <FormDialogComponent
-              trigger="Create Organization"
-              Form={CreateOrganizationForm}
-              title="Create Organization"
-            />
-          ),
-          shouldCloseDropdown: false,
-        },
-      ],
     },
     {
       options: orgs
@@ -52,19 +39,15 @@ const switchdropdown = (
 });
 
 export const options = (
-  orgs: Org[],
-  currentOrg: Org,
   user: User,
+  orgName: string,
 ): CustomizedDropdownProps => ({
   sections: [
     {
       options: [
         {
           content: (
-            <Badge
-              text={currentOrg.name}
-              imageURL="https://via.placeholder.com/32"
-            />
+            <Badge text={orgName} imageURL="https://via.placeholder.com/32" />
           ),
           disabled: true,
           shouldCloseDropdown: false,
@@ -77,11 +60,8 @@ export const options = (
             }),
         },
         {
-          content: "Applications",
-          onSelect: () =>
-            getOnSelectAction(DropdownOnSelectActions.REDIRECT, {
-              path: "/applications",
-            }),
+          content: "Share",
+          onSelect: () => _.noop("Share option selected"),
         },
         {
           content: "Members",
@@ -90,38 +70,12 @@ export const options = (
               path: "/users",
             }),
         },
-        {
-          content: <DropdownComponent {...switchdropdown(orgs, currentOrg)} />,
-          shouldCloseDropdown: false,
-        },
-      ],
-    },
-    {
-      options: [
-        {
-          content: (
-            <Badge
-              text={user.email}
-              subtext={user.email}
-              imageURL="https://via.placeholder.com/32"
-            />
-          ),
-          disabled: true,
-          shouldCloseDropdown: false,
-        },
-        {
-          content: "Sign Out",
-          onSelect: () =>
-            getOnSelectAction(DropdownOnSelectActions.DISPATCH, {
-              type: ReduxActionTypes.LOGOUT_USER_INIT,
-            }),
-        },
       ],
     },
   ],
   trigger: {
     icon: "ORG_ICON",
-    text: currentOrg.name,
+    text: orgName,
     outline: false,
   },
   openDirection: Directions.DOWN,
