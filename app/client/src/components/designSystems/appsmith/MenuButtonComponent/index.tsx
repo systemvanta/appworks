@@ -119,7 +119,7 @@ export const MenuButtonContainer = styled.div`
   }
 `;
 
-export const PopoverStyles = createGlobalStyle`
+const PopoverStyles = createGlobalStyle`
   .menu-button-popover > .${Classes.POPOVER2_CONTENT} {
     background: none;
   }
@@ -370,7 +370,7 @@ export interface PopoverContentProps {
   isCompact?: boolean;
 }
 
-export function PopoverContent(props: PopoverContentProps) {
+function PopoverContent(props: PopoverContentProps) {
   const { isCompact, menuItems: itemsObj, onItemClicked } = props;
 
   if (!itemsObj) return <StyledMenu />;
@@ -435,7 +435,7 @@ export interface PopoverTargetButtonProps {
   prevButtonStyle?: ButtonStyle;
 }
 
-export function PopoverTargetButton(props: PopoverTargetButtonProps) {
+function PopoverTargetButton(props: PopoverTargetButtonProps) {
   const {
     borderRadius,
     boxShadow,
