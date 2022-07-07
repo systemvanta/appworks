@@ -77,10 +77,6 @@ const Dialog = forwardRef<HTMLDivElement, InternalDialogProps>(
   },
 );
 
-DialogHeader.defaultProps = {
-  backgroundColor: "canvas.subtle",
-};
-
 DialogHeader.displayName = "Dialog.Header";
 Dialog.displayName = "Dialog";
 
