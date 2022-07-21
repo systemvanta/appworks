@@ -1,12 +1,16 @@
 import React from "react";
-import { compact, map, sortBy } from "lodash";
+import { map } from "lodash";
 
 import BaseWidget, { WidgetProps, WidgetState } from "widgets/BaseWidget";
 import WidgetFactory, { DerivedPropertiesMap } from "utils/WidgetFactory";
 
 import VerticalLayoutComponent from "../component";
 import { ContainerStyle } from "widgets/ContainerWidget/component";
-import { JustifyContent, LayoutDirection } from "components/constants";
+import {
+  AlignItems,
+  JustifyContent,
+  LayoutDirection,
+} from "components/constants";
 import { CanvasDraggingArena } from "pages/common/CanvasArenas/CanvasDraggingArena";
 import { CanvasSelectionArena } from "pages/common/CanvasArenas/CanvasSelectionArena";
 import {
@@ -112,7 +116,7 @@ class VerticalLayoutWidget extends BaseWidget<
       useAutoLayout: true,
       direction: LayoutDirection.Vertical,
       justifyContent: JustifyContent.FlexStart,
-      alignItems: "stretch",
+      alignItems: AlignItems.Stretch,
     };
     return WidgetFactory.createWidget(
       { ...childWidgetData, ...layoutProps },
@@ -121,13 +125,7 @@ class VerticalLayoutWidget extends BaseWidget<
   }
 
   renderChildren = () => {
-    return map(
-      // sort by row so stacking context is correct
-      // TODO(abhinav): This is hacky. The stacking context should increase for widgets rendered top to bottom, always.
-      // Figure out a way in which the stacking context is consistent.
-      sortBy(compact(this.props.children), (child) => child.topRow),
-      this.renderChildWidget,
-    );
+    return map(this.props.children, this.renderChildWidget);
   };
 
   getPageView() {
@@ -138,6 +136,7 @@ class VerticalLayoutWidget extends BaseWidget<
     return (
       <AutoLayoutContext.Provider
         value={{
+          alignItems: AlignItems.Stretch,
           useAutoLayout: true,
           direction: LayoutDirection.Vertical,
           justifyContent: JustifyContent.FlexStart,
@@ -157,10 +156,12 @@ class VerticalLayoutWidget extends BaseWidget<
               <CanvasDraggingArena
                 {...this.getSnapSpaces()}
                 canExtend={this.props.canExtend}
+                direction={LayoutDirection.Vertical}
                 dropDisabled={!!this.props.dropDisabled}
                 noPad={this.props.noPad}
                 parentId={this.props.parentId}
                 snapRows={snapRows}
+                useAutoLayout
                 widgetId={this.props.widgetId}
               />
               <CanvasSelectionArena
