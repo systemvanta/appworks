@@ -29,18 +29,4 @@ public class EnvironmentVariable extends BaseDomain {
     @Encrypted
     String value;
 
-
-    public void sanitiseToExportDBObject() {
-
-        this.setId(null);
-        this.setEnvironmentId(null);
-        this.setApplicationId(null);
-        this.setWorkspaceId(null);
-        this.setName(null);
-
-        //subject to change;
-        this.setValue(null);
-        this.sanitiseToExportBaseObject();
-
-    }
 }
