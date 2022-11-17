@@ -599,26 +599,6 @@
                 "backgroundColor": "transparent",
                 "isDeprecated": false,
                 "rightColumn": 55,
-                "dynamicPathMapList": {
-                    "lgg0laxy3s": {},
-                    "5lqs646dep": {},
-                    "d7l6ubnpbq": {},
-                    "a0736qb7hs": {
-                        "image": [
-                            "currentItem"
-                        ]
-                    },
-                    "mz30i991fm": {
-                        "text": [
-                            "currentItem"
-                        ]
-                    },
-                    "38xs3d5li4": {
-                        "text": [
-                            "currentItem"
-                        ]
-                    }
-                },
                 "itemBackgroundColor": "#FFFFFF",
                 "widgetId": "r9d69ncbxs",
                 "accentColor": "{{appsmith.theme.colors.primaryColor}}",
