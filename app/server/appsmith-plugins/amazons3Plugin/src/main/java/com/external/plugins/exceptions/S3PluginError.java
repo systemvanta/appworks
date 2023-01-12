@@ -5,7 +5,6 @@ import com.appsmith.external.exceptions.pluginExceptions.BasePluginError;
 import com.appsmith.external.models.ErrorType;
 import lombok.Getter;
 
-import java.text.MessageFormat;
 
 @Getter
 public enum S3PluginError implements BasePluginError {
