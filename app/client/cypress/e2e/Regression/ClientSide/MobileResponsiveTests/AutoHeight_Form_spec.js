@@ -7,8 +7,6 @@ const commonlocators = require("../../../../locators/commonlocators.json");
 
 let childHeight = 0;
 let containerHeight = 0;
-const containerPadding = 16;
-const borderWidth = 2;
 let inputHeight = 0;
 describe("validate auto height for form widget on auto layout canvas", () => {
   it("form widget height should update on adding or deleting child widgets", () => {
