@@ -35,6 +35,10 @@ public class ActionDTO implements Identifiable {
 
     @Transient
     @JsonView(Views.Public.class)
+    String moduleId;
+
+    @Transient
+    @JsonView(Views.Public.class)
     String workspaceId;
 
     @Transient

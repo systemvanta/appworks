@@ -23,6 +23,8 @@ public class NewAction extends BranchAwareDomain {
     @JsonView(Views.Public.class)
     String applicationId;
 
+    @JsonView(Views.Public.class)
+    String moduleId;
     //Organizations migrated to workspaces, kept the field as deprecated to support the old migration
     @Deprecated
     @JsonView(Views.Public.class)
