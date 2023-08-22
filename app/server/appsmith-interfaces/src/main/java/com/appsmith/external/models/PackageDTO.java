@@ -43,5 +43,4 @@ public class PackageDTO implements Identifiable {
     @Transient
     @JsonView(Views.Public.class)
     public Set<String> userPermissions = new HashSet<>();
-
 }
