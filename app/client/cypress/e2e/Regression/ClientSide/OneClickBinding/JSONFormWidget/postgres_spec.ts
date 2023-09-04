@@ -2,15 +2,19 @@ import oneClickBindingLocator from "../../../../../locators/OneClickBindingLocat
 import { OneClickBinding } from "../spec_utility";
 import {
   agHelper,
-  entityExplorer,
+  assertHelper,
   dataSources,
   draggableWidgets,
+  entityExplorer,
+  locators,
+  table,
 } from "../../../../../support/Objects/ObjectsCore";
 
 const oneClickBinding = new OneClickBinding();
 
 describe("JSONForm widget one click binding feature", () => {
-  it("should check that queries are created and bound to JSONForm widget properly", () => {
+  let datasourceName: string;
+  it("Create flow: should check that queries are created and bound to table jsonform widget properly ", () => {
     entityExplorer.DragDropWidgetNVerify(draggableWidgets.JSONFORM, 450, 200);
 
     entityExplorer.NavigateToSwitcher("Explorer");
@@ -18,14 +22,18 @@ describe("JSONForm widget one click binding feature", () => {
     dataSources.CreateDataSource("Postgres");
 
     cy.get("@dsName").then((dsName) => {
+      datasourceName = dsName as unknown as string;
       entityExplorer.NavigateToSwitcher("Widgets");
 
       entityExplorer.SelectEntityByName("JSONForm1", "Widgets");
 
       oneClickBinding.ChooseAndAssertForm(
-        `${dsName}`,
-        dsName,
+        `${datasourceName}`,
+        datasourceName,
         "public.employees",
+        {
+          formType: "Create records",
+        },
       );
     });
 
@@ -44,6 +52,83 @@ describe("JSONForm widget one click binding feature", () => {
 
     columns.forEach((column) => {
       agHelper.AssertElementExist(`[data-rbd-draggable-id=${column}]`);
+    });
+  });
+
+  it("Update flow: should check that queries are created and bound to table jsonform widget properly ", () => {
+    entityExplorer.AddNewPage("New blank page");
+
+    entityExplorer.DragDropWidgetNVerify(draggableWidgets.TABLE, 200, 200);
+    entityExplorer.DragDropWidgetNVerify(draggableWidgets.JSONFORM, 600, 400);
+
+    entityExplorer.NavigateToSwitcher("Widgets");
+
+    entityExplorer.SelectEntityByName("Table1", "Widgets");
+
+    oneClickBinding.ChooseAndAssertForm(
+      `${datasourceName}`,
+      datasourceName,
+      "public.employees",
+      {
+        searchableColumn: "first_name",
+      },
+    );
+
+    agHelper.GetNClick(oneClickBindingLocator.connectData);
+
+    assertHelper.AssertNetworkStatus("@postExecute");
+
+    agHelper.Sleep(2000);
+
+    entityExplorer.NavigateToSwitcher("Widgets");
+
+    entityExplorer.SelectEntityByName("JSONForm1", "Widgets");
+
+    oneClickBinding.ChooseAndAssertForm(
+      `${datasourceName}`,
+      datasourceName,
+      "public.employees",
+      {
+        formType: "Edit records",
+        defaultValues: "Table1",
+        dataIdentifier: "id",
+      },
+    );
+
+    agHelper.GetNClick(oneClickBindingLocator.connectData);
+
+    assertHelper.AssertNetworkStatus("@postExecute");
+
+    agHelper.Sleep(2000);
+
+    table.SelectTableRow(0, 1, true, "v2");
+
+    table.ReadTableRowColumnData(0, 1, "v2").then((cellData) => {
+      agHelper
+        .GetText(locators._jsonFormInputField("last_name"), "val")
+        .should("be.equal", cellData);
+    });
+
+    agHelper
+      .GetElement(locators._jsonFormInputField("last_name"))
+      .clear()
+      .type("Doe");
+    agHelper
+      .GetText(locators._jsonFormInputField("last_name"), "val")
+      .should("be.equal", "Doe");
+
+    agHelper.GetNClick(locators._jsonFormSubmitBtn, 0, true);
+
+    agHelper.Sleep(2000);
+
+    cy.reload();
+
+    entityExplorer.NavigateToSwitcher("Widgets");
+
+    entityExplorer.SelectEntityByName("Table1", "Widgets");
+
+    table.ReadTableRowColumnData(0, 1, "v2").then((cellData) => {
+      expect(cellData).to.eq("Doe");
     });
   });
 });
