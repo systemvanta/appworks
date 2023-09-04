@@ -5,18 +5,19 @@ import com.appsmith.server.helpers.GitFileUtils;
 import com.appsmith.server.helpers.ResponseUtils;
 import com.appsmith.server.repositories.ApplicationRepository;
 import com.appsmith.server.repositories.WorkspaceRepository;
-import com.appsmith.server.services.ce.ApplicationPageServiceCEImpl;
 import com.appsmith.server.solutions.ActionPermission;
 import com.appsmith.server.solutions.ApplicationPermission;
 import com.appsmith.server.solutions.PagePermission;
 import com.appsmith.server.solutions.WorkspacePermission;
+import com.appsmith.server.solutions.ce_compatible.ApplicationPageServiceCECompatibleImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.reactive.TransactionalOperator;
 
 @Service
 @Slf4j
-public class ApplicationPageServiceImpl extends ApplicationPageServiceCEImpl implements ApplicationPageService {
+public class ApplicationPageServiceImpl extends ApplicationPageServiceCECompatibleImpl
+        implements ApplicationPageService {
 
     public ApplicationPageServiceImpl(
             WorkspaceService workspaceService,
