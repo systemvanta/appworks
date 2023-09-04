@@ -5,13 +5,13 @@ import com.appsmith.server.services.AnalyticsService;
 import com.appsmith.server.services.ApplicationService;
 import com.appsmith.server.services.SessionUserService;
 import com.appsmith.server.services.WorkspaceService;
-import com.appsmith.server.solutions.ce.ApplicationForkingServiceCEImpl;
+import com.appsmith.server.solutions.ce_compatible.ApplicationForkingServiceCECompatibleImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-public class ApplicationForkingServiceImpl extends ApplicationForkingServiceCEImpl
+public class ApplicationForkingServiceImpl extends ApplicationForkingServiceCECompatibleImpl
         implements ApplicationForkingService {
     public ApplicationForkingServiceImpl(
             ApplicationService applicationService,
