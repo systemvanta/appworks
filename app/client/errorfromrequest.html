@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Appsmith</title>
+    <style>
+      #loader {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 4px;
+        background: #d7d7d7;
+        transition: all ease-in 0.3s;
+      }
+    </style>
+    <script>
+      // '' (empty strings), 'false' are falsy
+      // could return either boolean or string based on value
+      const parseConfig = (config) => {
+        if (
+          config.indexOf("__") === 0 ||
+          config.indexOf("$") === 0 ||
+          config.indexOf("%") === 0
+        )
+          return "";
+
+        const result = config.trim();
+        if (result.toLowerCase() === "false" || result === "") {
+          return false;
+        } else if (result.toLowerCase() === "true") {
+          return true;
+        }
+
+        return result;
+      };
+      const CLOUD_HOSTING = parseConfig("__APPSMITH_CLOUD_HOSTING__");
+      const ZIPY_KEY = parseConfig("");
+      const AIRGAPPED = parseConfig("__APPSMITH_AIRGAP_ENABLED__");
+    </script>
+    <script>
+        window.__APPSMITH_CHUNKS_TO_PRELOAD =
+      {"edit-mode":["static/js/svg-icons.chunk.js","static/js/vendors-node_modules_react-table_index_js.chunk.js","static/js/vendors-node_modules_react-aria_radio_dist_import_mjs-node_modules_react-stately_radio_dist_i-4eb4a0.chunk.js","static/js/vendors-node_modules_react-json-view_dist_main_js.chunk.js","static/js/vendors-node_modules_uppy_core_dist_style_css-node_modules_uppy_dashboard_dist_style_css.chunk.js","static/js/vendors-packages_design-system_widgets_node_modules_styled-components_dist_styled-components_-011d75.chunk.js","static/js/vendors-node_modules_blueprintjs_popover2_lib_css_blueprint-popover2_css.chunk.js","static/js/vendors-node_modules_design-system_build_Radio_Radio_js-node_modules_github_g-emoji-element_d-64156e.chunk.js","static/js/vendors-node_modules_codemirror_addon_hint_show-hint_js.chunk.js","static/js/vendors-node_modules_react-masonry-css_dist_react-masonry-css_module_js.chunk.js","static/js/vendors-node_modules_mantine_hooks_esm_use-toggle_use-toggle_js-node_modules_codemirror-graph-3543b3.chunk.js","static/js/src_components_editorComponents_Debugger_DebuggerTabs_tsx-src_components_editorComponents_Err-7f6564.chunk.js","static/js/src_components_editorComponents_GlobalSearch_index_tsx.chunk.js","static/js/src_components_editorComponents_CodeEditor_EvaluatedValuePopup_tsx.chunk.js","static/js/src_pages_Applications_ProductUpdatesModal_index_tsx.chunk.js","static/js/src_utils_editor_EditorUtils_ts-data_image_svg_xml_3Csvg_width_2748_27_height_2748_27_xmlns_2-f1a7a1.chunk.js","static/js/src_actions_themeActions_ts-src_pages_Editor_gitSync_ReconnectDatasourceModal_tsx-src_pages_H-c8a798.chunk.js","static/js/src_components_designSystems_appsmith_CenteredWrapper_tsx-src_pages_Editor_gitSync_hooks_inde-116959.chunk.js","static/js/src_pages_Editor_gitSync_DisconnectGitModal_tsx-src_pages_Editor_gitSync_GitSyncModal_index_t-297ef9.chunk.js","static/js/src_components_BottomBar_index_tsx-src_globalStyles_WidgetGlobalStyles_ts-src_pages_AppViewer-225f9e.chunk.js","static/js/src_pages_Templates_index_tsx.chunk.js","static/js/editor.chunk.js","static/js/src_components_editorComponents_GlobalSearch_index_tsx.chunk.js","static/js/global-search.chunk.js"],"view-mode":["static/js/svg-icons.chunk.js","static/js/vendors-node_modules_react-aria_radio_dist_import_mjs-node_modules_react-stately_radio_dist_i-4eb4a0.chunk.js","static/js/vendors-node_modules_react-json-view_dist_main_js.chunk.js","static/js/vendors-node_modules_uppy_core_dist_style_css-node_modules_uppy_dashboard_dist_style_css.chunk.js","static/js/vendors-packages_design-system_widgets_node_modules_styled-components_dist_styled-components_-011d75.chunk.js","static/js/vendors-node_modules_blueprintjs_popover2_lib_css_blueprint-popover2_css.chunk.js","static/js/src_components_editorComponents_Debugger_DebuggerTabs_tsx-src_components_editorComponents_Err-7f6564.chunk.js","static/js/src_components_editorComponents_GlobalSearch_index_tsx.chunk.js","static/js/src_components_editorComponents_CodeEditor_EvaluatedValuePopup_tsx.chunk.js","static/js/src_utils_editor_EditorUtils_ts-data_image_svg_xml_3Csvg_width_2748_27_height_2748_27_xmlns_2-f1a7a1.chunk.js","static/js/src_components_designSystems_appsmith_CenteredWrapper_tsx-src_pages_Editor_gitSync_hooks_inde-116959.chunk.js","static/js/src_components_BottomBar_index_tsx-src_globalStyles_WidgetGlobalStyles_ts-src_pages_AppViewer-225f9e.chunk.js","static/js/AppViewer.chunk.js"]}
+    </script>
+    <script>
+      if (CLOUD_HOSTING && ZIPY_KEY) {
+        const script = document.createElement("script");
+        script.crossOrigin = "anonymous";
+        script.defer = true;
+        script.src = "https://cdn.zipy.ai/sdk/v1.0/zipy.min.umd.js";
+        script.onload = () => {
+          window.zipy && window.zipy.init(ZIPY_KEY);
+        };
+        const head = document.getElementsByTagName("head")[0];
+        head && head.appendChild(script);
+      }
+
+      // This function is triggered on load of google apis javascript library
+      // Even though the script is loaded asynchronously, in case of firefox run on windows
+      // The gapi script is getting loaded even before the last script of index.html
+      // Hence defining this function before loading gapi
+      // For more info: https://github.com/appsmithorg/appsmith/issues/21033
+      const gapiLoaded = () => {
+        window.googleAPIsLoaded = true;
+      };
+      const onError = () => {
+        window.googleAPIsLoaded = false;
+      };
+
+      if (!AIRGAPPED) {
+        // Adding this Library to access google file picker API in case of limiting google sheet access
+        const script2 = document.createElement("script");
+        script2.crossOrigin = "anonymous";
+        script2.async = true;
+        script2.defer = true;
+        script2.src = "https://apis.google.com/js/api.js";
+        script2.id = "googleapis";
+        script2.onload = () => {
+          gapiLoaded();
+        };
+        script2.onerror = () => {
+          onError();
+        };
+        const headElement = document.getElementsByTagName("head")[0];
+        headElement && headElement.appendChild(script2);
+      }
+    </script>
+  <script defer src="/static/js/bundle.js"></script></head>
+
+  <body class="appsmith-light-theme">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="loader" style="width: 30vw"></div>
+    <!--
+    To keep zIndex for tooltips higher than app comments, todo remove when migrating to Tooltip2
+    Currently the className does not apply to the portal root, so we're unable to work with z-indexes based on that
+  -->
+    <div id="header-root"></div>
+    <div id="root"></div>
+    <div
+      id="date-picker-control"
+      style="position: relative; z-index: 1000"
+    ></div>
+    <script type="text/javascript">
+      // Ref: https://github.com/Modernizr/Modernizr/blob/94592f279a410436530c7c06acc42a6e90c20150/feature-detects/storage/localstorage.js
+      const getIsLocalStorageSupported = () => {
+        try {
+          window.localStorage.setItem("test", "testA");
+          window.localStorage.removeItem("test");
+          return true;
+        } catch (e) {
+          return false;
+        }
+      };
+      const isLocalStorageSupported = getIsLocalStorageSupported();
+
+      const handleLocalStorageNotSupportedError = () => {
+        console.error("Localstorage storage is not supported on your device.");
+      };
+
+      const localStorageUtil = {
+        getItem: (key) => {
+          if (!isLocalStorageSupported) {
+            handleLocalStorageNotSupportedError();
+            return;
+          }
+          return window.localStorage.getItem(key);
+        },
+        removeItem: (key) => {
+          if (!isLocalStorageSupported) {
+            handleLocalStorageNotSupportedError();
+            return;
+          }
+          return window.localStorage.removeItem(key);
+        },
+        setItem: (key, value) => {
+          if (!isLocalStorageSupported) {
+            handleLocalStorageNotSupportedError();
+            return;
+          }
+          return window.localStorage.setItem(key, value);
+        },
+      };
+      window.addEventListener("DOMContentLoaded", (event) => {
+        document.getElementById("loader").style.width = "50vw";
+      });
+
+      const registerPageServiceWorker = () => {
+        if (
+          "serviceWorker" in navigator &&
+          // Disable the service worker in Cypress tests. We primarily do this to make
+          // the Performance/LinkRelPreload_Spec.js test work (as it collects URLs all network requests,
+          // and service worker requests fail it.) But, anecdotally, disabling the service worker
+          // also seems to make the tests a bit faster, as the network load is lower.
+          !window.Cypress
+        ) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker
+              .register("/pageService.js")
+              .catch((error) => {
+                console.error("Service Worker Registration failed: " + error);
+              });
+          });
+        }
+      };
+      registerPageServiceWorker();
+    </script>
+    <script type="text/javascript">
+      const LOG_LEVELS = ["debug", "error"];
+      const CONFIG_LOG_LEVEL_INDEX = LOG_LEVELS.indexOf(
+        parseConfig(""),
+      );
+
+      const INTERCOM_APP_ID =
+        parseConfig("%REACT_APP_INTERCOM_APP_ID%") ||
+        parseConfig("");
+      const DISABLE_INTERCOM = parseConfig("");
+
+      // Initialize the Intercom library
+      if (INTERCOM_APP_ID.length && !DISABLE_INTERCOM) {
+        (function () {
+          var w = window;
+          var ic = w.Intercom;
+          if (typeof ic === "function") {
+            ic("reattach_activator");
+            ic("update", w.intercomSettings);
+          } else {
+            var d = document;
+            var i = function () {
+              i.c(arguments);
+            };
+            i.q = [];
+            i.c = function (args) {
+              i.q.push(args);
+            };
+            w.Intercom = i;
+            var l = function () {
+              var s = d.createElement("script");
+              s.type = "text/javascript";
+              s.async = true;
+              s.src = "https://widget.intercom.io/widget/" + INTERCOM_APP_ID;
+              var x = d.getElementsByTagName("script")[0];
+              x.parentNode.insertBefore(s, x);
+            };
+            if (document.readyState === "complete") {
+              l();
+            } else if (w.attachEvent) {
+              w.attachEvent("onload", l);
+            } else {
+              w.addEventListener("load", l, false);
+            }
+          }
+        })();
+      }
+
+      window.SENTRY_CONFIG = parseConfig("");
+      window.APPSMITH_FEATURE_CONFIGS = {
+        sentry: {
+          dsn: parseConfig(""),
+          release: parseConfig(""),
+          environment: parseConfig(""),
+        },
+        smartLook: {
+          id: parseConfig(""),
+        },
+        enableRapidAPI: parseConfig(""),
+        segment: {
+          apiKey: parseConfig(""),
+          ceKey: parseConfig("__APPSMITH_SEGMENT_CE_KEY__"),
+        },
+        fusioncharts: {
+          licenseKey: parseConfig("__APPSMITH_FUSIONCHARTS_LICENSE_KEY__"),
+        },
+        enableMixpanel: parseConfig(""),
+        algolia: {
+          apiId: parseConfig(""),
+          apiKey: parseConfig(""),
+          indexName: parseConfig(""),
+        },
+        logLevel:
+          CONFIG_LOG_LEVEL_INDEX > -1
+            ? LOG_LEVELS[CONFIG_LOG_LEVEL_INDEX]
+            : LOG_LEVELS[1],
+        cloudHosting: CLOUD_HOSTING,
+        enableTNCPP: parseConfig(""),
+        appVersion: {
+          id: parseConfig(""),
+          releaseDate: parseConfig(""),
+        },
+        intercomAppID: INTERCOM_APP_ID,
+        mailEnabled: parseConfig(""),
+        cloudServicesBaseUrl:
+          parseConfig("") ||
+          "https://cs.appsmith.com",
+        googleRecaptchaSiteKey: parseConfig(""),
+        hideWatermark: parseConfig(""),
+        disableIframeWidgetSandbox: parseConfig(
+          "",
+        ),
+        customerPortalUrl:
+          parseConfig("__APPSMITH_CUSTOMER_PORTAL_URL__") ||
+          "https://customer.appsmith.com",
+        pricingUrl:
+          parseConfig("__APPSMITH_PRICING_URL__") ||
+          "https://www.appsmith.com/pricing",
+      };
+    </script>
+  </body>
+</html>
