@@ -1,6 +1,8 @@
 package com.appsmith.server.domains;
 
 import com.appsmith.external.models.BranchAwareDomain;
+import com.appsmith.server.constants.FieldName;
+import com.appsmith.server.helpers.CollectionUtils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
@@ -11,7 +13,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @Getter
@@ -33,7 +38,7 @@ public class CustomJSLib extends BranchAwareDomain {
      * These are the namespaces under which the library functions reside. User would access lib methods like
      * `accessor.method`
      */
-    Set<String> accessor;
+    Set<Map<String, String>> accessor;
 
     /* Library UMD src url */
     String url;
@@ -51,7 +56,7 @@ public class CustomJSLib extends BranchAwareDomain {
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
     public CustomJSLib(
             @JsonProperty("name") String name,
-            @JsonProperty("accessor") Set<String> accessor,
+            @JsonProperty("accessor") Set<Map<String, String>> accessor,
             @JsonProperty("url") String url,
             @JsonProperty("docsUrl") String docsUrl,
             @JsonProperty("version") String version,
@@ -65,8 +70,59 @@ public class CustomJSLib extends BranchAwareDomain {
         setUidString();
     }
 
+    public CustomJSLib(CustomJSLibCompatibilityDTO customJSLibCompatibilityDTO) {
+        this.setId(customJSLibCompatibilityDTO.getId());
+
+        this.setAccessor(transformAccessor(customJSLibCompatibilityDTO.getAccessor()));
+        this.setName(customJSLibCompatibilityDTO.getName());
+        this.setUidString(customJSLibCompatibilityDTO.getUidString());
+        this.setUrl(customJSLibCompatibilityDTO.getUrl());
+        this.setVersion(customJSLibCompatibilityDTO.getVersion());
+        this.setDocsUrl(customJSLibCompatibilityDTO.getDocsUrl());
+        this.setDefs(customJSLibCompatibilityDTO.getDefs());
+
+        // base domain
+        this.setCreatedAt(customJSLibCompatibilityDTO.getCreatedAt());
+        this.setUpdatedAt(customJSLibCompatibilityDTO.getUpdatedAt());
+        this.setPolicies(customJSLibCompatibilityDTO.getPolicies());
+
+        // branch aware domain
+        this.setDefaultResources(customJSLibCompatibilityDTO.getDefaultResources());
+        this.modifyAccessorValueForXMLParser();
+    }
+
+    public Set<Map<String, String>> transformAccessor(Set<String> accessorSet) {
+        Set<Map<String, String>> transformedAccessor = new HashSet<>();
+        for (String accessorValue : accessorSet) {
+            Map<String, String> accessorMap = new HashMap<>();
+            accessorMap.put(FieldName.ORIGINAL_ACCESSOR_KEY, accessorValue);
+            accessorMap.put(FieldName.MODIFIED_ACCESSOR_KEY, accessorValue);
+            transformedAccessor.add(accessorMap);
+        }
+
+        return transformedAccessor;
+    }
+
+    /**
+     *
+     */
+    public void modifyAccessorValueForXMLParser() {
+        if (CollectionUtils.isNullOrEmpty(this.getAccessor())) {
+            return;
+        }
+
+        for (Map<String, String> accessorMap: this.accessor) {
+            if (!accessorMap.get(FieldName.ORIGINAL_ACCESSOR_KEY).equals(FieldName.PARSER)) {
+                continue;
+            }
+
+            accessorMap.put(FieldName.MODIFIED_ACCESSOR_KEY, FieldName.XML_PARSER);
+        }
+    }
+
     public void setUidString() {
-        List<String> accessorList = new ArrayList(this.accessor);
+        List<String> accessorList = new ArrayList(
+                CustomJSLibCompatibilityDTO.transformAccessor(this.accessor, FieldName.ORIGINAL_ACCESSOR_KEY));
         Collections.sort(accessorList);
         this.uidString = String.join("_", accessorList) + "_" + this.url;
     }
