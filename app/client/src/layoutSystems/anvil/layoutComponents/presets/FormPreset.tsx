@@ -28,16 +28,20 @@ export const formPreset = (
             },
           ],
           layoutStyle: {
+            border: "1px dashed #979797",
             minHeight: "40px",
           },
         },
         {
+          isDropTarget: true,
           isPermanent: true,
           layoutId: generateReactKey(),
           layoutType: LayoutComponentTypes.ALIGNED_COLUMN,
           layout: [],
           layoutStyle: {
+            border: "1px dashed #979797",
             minHeight: "40px",
+            width: "100%",
           },
         },
         {
@@ -56,6 +60,7 @@ export const formPreset = (
             },
           ],
           layoutStyle: {
+            border: "1px dashed #979797",
             minHeight: "40px",
           },
         },
