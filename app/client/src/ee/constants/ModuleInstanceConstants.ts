@@ -1,3 +1,5 @@
+export * from "ce/constants/ModuleInstanceConstants";
+
 import type { MODULE_TYPE } from "./ModuleConstants";
 
 export type ModuleId = string;
