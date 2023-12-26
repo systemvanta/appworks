@@ -26,7 +26,7 @@ public class TextEntityExtractionServiceImpl implements AiFeatureService {
                 Arrays.stream(entities.split(",")).map(String::trim).toList();
         TextEntityExtractionQuery query = new TextEntityExtractionQuery();
         query.setInput(input);
-        query.setEntities(entitiesList);
+        query.setLabels(entitiesList);
         return query;
     }
 }

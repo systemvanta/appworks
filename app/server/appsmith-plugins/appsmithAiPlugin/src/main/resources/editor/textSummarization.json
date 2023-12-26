@@ -1,5 +1,5 @@
 {
-  "identifier": "TEXT_SUMMARIZATION",
+  "identifier": "TEXT_SUMMARY",
   "controlType": "SECTION",
   "conditionals": {
     "show": "{{actionConfiguration.formData.usecase.data === 'TEXT_SUMMARY'}}"
@@ -7,7 +7,6 @@
   "children": [
     {
       "label": "Input",
-      "tooltipText": "Provide some text for AI to summarise",
       "Description": "Provide some text for AI to summarise",
       "subtitle": "Provide some text for AI to summarise",
       "configProperty": "actionConfiguration.formData.input.data",

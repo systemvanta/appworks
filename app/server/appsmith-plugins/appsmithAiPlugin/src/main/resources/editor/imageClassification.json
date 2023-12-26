@@ -1,0 +1,27 @@
+{
+  "identifier": "IMAGE_CLASSIFY",
+  "controlType": "SECTION",
+  "conditionals": {
+    "show": "{{actionConfiguration.formData.usecase.data === 'IMAGE_CLASSIFY'}}"
+  },
+  "children": [
+    {
+      "label": "Input",
+      "Description": "Provide some text for AI to extract entities from",
+      "subtitle": "Provide some text for AI to extract entities from",
+      "configProperty": "actionConfiguration.formData.input.data",
+      "controlType": "QUERY_DYNAMIC_TEXT",
+      "initialValue": "",
+      "isRequired": true
+    },
+    {
+      "label": "Entities",
+      "Description": "For text classification, provide labels as comma-separated string input for classification",
+      "subtitle": "For text classification, provide labels as comma-separated string input for classification",
+      "configProperty": "actionConfiguration.formData.entities.data",
+      "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
+      "initialValue": "Write a list of comma separated text values or use {{ }} to reference a dynamic value",
+      "isRequired": true
+    }
+  ]
+}
