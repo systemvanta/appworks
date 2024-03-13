@@ -1,7 +1,8 @@
-import { debounce, random } from "lodash";
-import { useEffect, useMemo, useState } from "react";
+import React from "react";
 import ReactDOM from "react-dom";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router";
+import { debounce, random } from "lodash";
 import type {
   WidgetCardsGroupedByTags,
   WidgetTags,
@@ -19,6 +20,15 @@ import { useSelector } from "react-redux";
 import { getCurrentPageId } from "selectors/editorSelectors";
 import type { WidgetCardProps } from "constants/WidgetConstants";
 import type { ActionResponse } from "api/actionAPITypes";
+import { MODULE_TYPE } from "@appsmith/constants/ModuleConstants";
+import {
+  ENTITY_ICON_SIZE,
+  EntityIcon,
+  JsFileIconV2,
+  dbQueryIcon,
+} from "pages/Editor/Explorer/ExplorerIcons";
+import { PluginType } from "entities/Action";
+import { getAssetUrl } from "@appsmith/utils/airgapHelpers";
 
 export const draggableElement = (
   id: string,
@@ -204,13 +214,6 @@ const createDragHandler = (
   return dragElement;
 };
 
-// Function to access nested property in an object
-export const getNestedValue = (obj: Record<string, any>, path = "") => {
-  return path.split(".").reduce((prev, cur) => {
-    return prev && prev[cur];
-  }, obj);
-};
-
 export const useQuery = () => {
   const { search } = useLocation();
   return useMemo(() => new URLSearchParams(search), [search]);
@@ -336,3 +339,38 @@ export const actionResponseDisplayDataFormats = (
     responseDisplayFormat,
   };
 };
+
+function resolveQueryModuleIcon(
+  iconLocation: string,
+  pluginType: string,
+  isLargeIcon: boolean,
+) {
+  if (iconLocation)
+    return (
+      <EntityIcon
+        height={`${isLargeIcon ? ENTITY_ICON_SIZE * 2 : ENTITY_ICON_SIZE}px`}
+        width={`${isLargeIcon ? ENTITY_ICON_SIZE * 2 : ENTITY_ICON_SIZE}px`}
+      >
+        <img alt="entityIcon" src={getAssetUrl(iconLocation)} />
+      </EntityIcon>
+    );
+  else if (pluginType === PluginType.DB) return dbQueryIcon;
+}
+
+export function resolveIcon({
+  iconLocation,
+  isLargeIcon = false,
+  moduleType,
+  pluginType,
+}: {
+  iconLocation: string;
+  pluginType: string;
+  moduleType: string;
+  isLargeIcon?: boolean;
+}) {
+  if (moduleType === MODULE_TYPE.JS) {
+    return isLargeIcon ? JsFileIconV2(34, 34) : JsFileIconV2(16, 16);
+  } else {
+    return resolveQueryModuleIcon(iconLocation, pluginType, isLargeIcon);
+  }
+}
